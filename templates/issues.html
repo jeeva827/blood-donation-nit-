@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Issued Components</h3>
+<table class="table table-striped">
+  <thead><tr><th>Issue ID</th><th>Request ID</th><th>Component</th><th>Blood Group</th><th>Type</th><th>Issued At</th></tr></thead>
+  <tbody>
+    {% for i in issues %}
+    <tr>
+      <td>{{ i.id }}</td>
+      <td>{{ i.request_id }}</td>
+      <td>{{ i.component_id }}</td>
+      <td>{{ i.component.blood_group }}</td>
+      <td>{{ i.component.type }}</td>
+      <td>{{ i.issued_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+

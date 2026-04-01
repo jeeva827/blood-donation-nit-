@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Hospital Requests</h3>
+<form method="post" class="row g-2 mb-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+  <div class="col-md-3">
+    <select class="form-select" name="hospital_id" required>
+      <option value="">Select Hospital</option>
+      {% for h in hospitals %}
+      <option value="{{ h.id }}">{{ h.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><input class="form-control" name="blood_group" placeholder="Blood Group" required></div>
+  <div class="col-md-3">
+    <select class="form-select" name="component_type" required>
+      <option value="RBC">RBC</option>
+      <option value="Plasma">Plasma</option>
+      <option value="Platelets">Platelets</option>
+      <option value="Cryo">Cryo</option>
+    </select>
+  </div>
+  <div class="col-md-2"><input class="form-control" type="number" name="quantity_units" placeholder="Units" required></div>
+  <div class="col-md-2"><button class="btn btn-primary" type="submit">Create Request</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Hospital</th><th>Group</th><th>Component</th><th>Qty</th><th>Fulfilled</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for r in requests %}
+    <tr>
+      <td>{{ r.hospital.name }}</td>
+      <td>{{ r.blood_group }}</td>
+      <td>{{ r.component_type }}</td>
+      <td>{{ r.quantity_units }}</td>
+      <td>{{ r.fulfilled_units }}</td>
+      <td><span class="badge bg-secondary">{{ r.status }}</span></td>
+      <td>
+        {% if current_user.is_authenticated and (current_user.role in ['inventory','admin']) %}
+          <form method="post" action="/requests/{{ r.id }}/fulfill">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button class="btn btn-sm btn-success" {% if r.status in ['fulfilled','cancelled'] %}disabled{% endif %}>Fulfill</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

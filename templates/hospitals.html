@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Hospitals</h3>
+<form method="post" class="row g-2 mb-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+  <div class="col-md-3"><input class="form-control" name="name" placeholder="Name" required></div>
+  <div class="col-md-2"><input class="form-control" name="city" placeholder="City"></div>
+  <div class="col-md-3"><input class="form-control" name="contact_person" placeholder="Contact Person"></div>
+  <div class="col-md-2"><input class="form-control" name="contact_phone" placeholder="Contact Phone"></div>
+  <div class="col-md-2"><button class="btn btn-primary" type="submit">Add Hospital</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Name</th><th>City</th><th>Contact</th><th>Phone</th></tr></thead>
+  <tbody>
+    {% for h in hospitals %}
+    <tr>
+      <td>{{ h.name }}</td>
+      <td>{{ h.city }}</td>
+      <td>{{ h.contact_person }}</td>
+      <td>{{ h.contact_phone }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+
+

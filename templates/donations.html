@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Donations</h3>
+<form method="post" class="row g-2 mb-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+  <div class="col-md-3">
+    <select class="form-select" name="donor_id" required>
+      <option value="">Select Donor</option>
+      {% for d in donors %}
+      <option value="{{ d.id }}">{{ d.full_name }} ({{ d.blood_group }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><input class="form-control" type="date" name="collection_date" required></div>
+  <div class="col-md-2"><input class="form-control" type="number" name="volume_ml" placeholder="Volume (ml)" required></div>
+  <div class="col-md-2"><input class="form-control" name="site" placeholder="Site"></div>
+  <div class="col-md-3"><input class="form-control" name="blood_group" placeholder="Blood Group" required></div>
+  <div class="col-12"><button class="btn btn-primary" type="submit">Record Donation</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Donor</th><th>Date</th><th>Volume</th><th>Site</th></tr></thead>
+  <tbody>
+    {% for n in donations %}
+    <tr>
+      <td>{{ n.donor.full_name }} ({{ n.donor.blood_group }})</td>
+      <td>{{ n.collection_date }}</td>
+      <td>{{ n.volume_ml }}</td>
+      <td>{{ n.site }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+
+

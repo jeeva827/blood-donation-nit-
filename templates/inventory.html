@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Inventory</h3>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-3"><input class="form-control" name="blood_group" placeholder="Blood Group" value="{{ filter_bg or '' }}"></div>
+  <div class="col-md-3">
+    <select class="form-select" name="type">
+      <option value="">All Types</option>
+      {% for t in ['RBC','Plasma','Platelets','Cryo'] %}
+      <option value="{{ t }}" {% if filter_type == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3 form-check d-flex align-items-center">
+    <input class="form-check-input me-2" type="checkbox" name="available" value="1" {% if only_available %}checked{% endif %}>
+    <label class="form-check-label">Only Available</label>
+  </div>
+  <div class="col-md-3"><button class="btn btn-primary" type="submit">Apply Filters</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Type</th><th>Group</th><th>Expires</th><th>Location</th><th>Available</th></tr></thead>
+  <tbody>
+    {% for c in components %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.type }}</td>
+      <td>{{ c.blood_group }}</td>
+      <td>{{ c.expires_on }}</td>
+      <td>{{ c.storage_location }}</td>
+      <td>{% if c.is_available %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+

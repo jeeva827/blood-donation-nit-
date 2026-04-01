@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 0;
+    margin-bottom: 30px;
+    border-radius: 0 0 20px 20px;
+  }
+  .dashboard-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .dashboard-subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+  }
+  .metric-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border: none;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+  }
+  .metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  .metric-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    margin-bottom: 15px;
+  }
+  .metric-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 5px;
+  }
+  .metric-label {
+    color: #7f8c8d;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .chart-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+  }
+  .chart-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+  .quick-actions {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+  .action-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  .action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    color: white;
+    text-decoration: none;
+  }
+  .blood-drop-small {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .status-success {
+    background: #d4edda;
+    color: #155724;
+  }
+  .status-warning {
+    background: #fff3cd;
+    color: #856404;
+  }
+  .status-danger {
+    background: #f8d7da;
+    color: #721c24;
+  }
+</style>
+
+<div class="dashboard-header">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h1 class="dashboard-title">
+          <span class="blood-drop-small"></span>
+          LIFELINE Dashboard
+        </h1>
+        <p class="dashboard-subtitle">Blood Bank Management System - Real-time Overview</p>
+      </div>
+      <div class="col-md-4 text-end">
+        <div class="status-badge status-success">System Online</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Key Metrics -->
+  <div class="row">
+    <div class="col-lg-3 col-md-6">
+      <div class="metric-card">
+        <div class="metric-icon" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+          👥
+        </div>
+        <div class="metric-value">{{ donors_count }}</div>
+        <div class="metric-label">Active Donors</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="metric-card">
+        <div class="metric-icon" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+          🩸
+        </div>
+        <div class="metric-value">{{ components_available }}</div>
+        <div class="metric-label">Available Units</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="metric-card">
+        <div class="metric-icon" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+          📋
+        </div>
+        <div class="metric-value">{{ pending_requests }}</div>
+        <div class="metric-label">Pending Requests</div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="metric-card">
+        <div class="metric-icon" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+          🏥
+        </div>
+        <div class="metric-value">{{ hospitals_count }}</div>
+        <div class="metric-label">Partner Hospitals</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Quick Actions -->
+    <div class="col-lg-4">
+      <div class="quick-actions">
+        <h5 class="chart-title">Quick Actions</h5>
+        <a href="/donors" class="action-btn">
+          <i class="fas fa-user-plus me-2"></i>Add New Donor
+        </a>
+        <a href="/donations" class="action-btn">
+          <i class="fas fa-tint me-2"></i>Record Donation
+        </a>
+        <a href="/requests" class="action-btn">
+          <i class="fas fa-clipboard-list me-2"></i>View Requests
+        </a>
+        <a href="/hospitals" class="action-btn">
+          <i class="fas fa-hospital me-2"></i>Manage Hospitals
+        </a>
+        {% if current_user.is_authenticated and current_user.role == 'admin' %}
+        <a href="/admin/users" class="action-btn">
+          <i class="fas fa-users-cog me-2"></i>User Management
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Blood Group Distribution -->
+    <div class="col-lg-8">
+      <div class="chart-card">
+        <h5 class="chart-title">Blood Group Distribution</h5>
+        <div class="row">
+          {% set total_donors = blood_group_data.values() | sum %}
+          {% for bg, count in blood_group_data.items() %}
+          <div class="col-md-3 text-center mb-3">
+            <div class="metric-value" style="font-size: 24px; color: {% if bg == 'O+' %}#e74c3c{% elif bg == 'A+' %}#3498db{% elif bg == 'B+' %}#27ae60{% elif bg == 'AB+' %}#f39c12{% else %}#9b59b6{% endif %};">{{ bg }}</div>
+            <div class="metric-label">{{ count }} Donors</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% if total_donors > 0 %}
+        <div class="progress mb-2" style="height: 8px;">
+          {% for bg, count in blood_group_data.items() %}
+          {% set percentage = (count / total_donors * 100) | round(1) %}
+          <div class="progress-bar" style="width: {{ percentage }}%; background: {% if bg == 'O+' %}#e74c3c{% elif bg == 'A+' %}#3498db{% elif bg == 'B+' %}#27ae60{% elif bg == 'AB+' %}#f39c12{% else %}#9b59b6{% endif %};" title="{{ bg }}: {{ count }} ({{ percentage }}%)"></div>
+          {% endfor %}
+        </div>
+        <small class="text-muted">
+          {% for bg, count in blood_group_data.items() %}
+          {% set percentage = (count / total_donors * 100) | round(1) %}
+          {{ bg }} ({{ percentage }}%){% if not loop.last %} | {% endif %}
+          {% endfor %}
+        </small>
+        {% else %}
+        <div class="text-center text-muted">
+          <p>No donor data available. <a href="/donors">Add donors</a> to see distribution.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Component Inventory & Recent Activity -->
+  <div class="row">
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h5 class="chart-title">Component Inventory</h5>
+        {% if component_data %}
+        <div class="row">
+          {% for comp_type, count in component_data.items() %}
+          <div class="col-6 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="metric-icon me-3" style="width: 40px; height: 40px; font-size: 16px; background: {% if comp_type == 'RBC' %}#e74c3c{% elif comp_type == 'Plasma' %}#3498db{% elif comp_type == 'Platelets' %}#f39c12{% else %}#9b59b6{% endif %};">
+                {% if comp_type == 'RBC' %}🩸{% elif comp_type == 'Plasma' %}💧{% elif comp_type == 'Platelets' %}🩹{% else %}🧬{% endif %}
+              </div>
+              <div>
+                <div class="metric-value" style="font-size: 20px;">{{ count }}</div>
+                <div class="metric-label">{{ comp_type }}</div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center text-muted">
+          <p>No components available. <a href="/donations">Record donations</a> to see inventory.</p>
+        </div>
+        {% endif %}
+        {% if expiring_soon > 0 %}
+        <div class="alert alert-warning mt-3">
+          <strong>⚠️ Alert:</strong> {{ expiring_soon }} components expiring within 7 days
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h5 class="chart-title">Recent Activity</h5>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Activity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for donation in recent_donations[:3] %}
+              <tr>
+                <td>{{ donation.created_at.strftime('%H:%M') }}</td>
+                <td>Donation from {{ donation.donor.full_name }}</td>
+                <td><span class="status-badge status-success">Completed</span></td>
+              </tr>
+              {% endfor %}
+              {% for request in recent_requests[:2] %}
+              <tr>
+                <td>{{ request.created_at.strftime('%H:%M') }}</td>
+                <td>Request from {{ request.hospital.name }}</td>
+                <td><span class="status-badge {% if request.status == 'pending' %}status-warning{% elif request.status == 'fulfilled' %}status-success{% else %}status-danger{% endif %}">{{ request.status.title() }}</span></td>
+              </tr>
+              {% endfor %}
+              {% if not recent_donations and not recent_requests %}
+              <tr>
+                <td colspan="3" class="text-center text-muted">No recent activity</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}
+

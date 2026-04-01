@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Donors</h3>
+<form method="post" class="row g-2 mb-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+  <div class="col-md-3"><input class="form-control" name="full_name" placeholder="Full name" required></div>
+  <div class="col-md-2"><input class="form-control" name="blood_group" placeholder="Blood Group (e.g., O+)" required></div>
+  <div class="col-md-2"><input class="form-control" type="date" name="dob"></div>
+  <div class="col-md-2"><input class="form-control" name="phone" placeholder="Phone"></div>
+  <div class="col-md-3"><input class="form-control" type="email" name="email" placeholder="Email"></div>
+  <div class="col-12"><button class="btn btn-primary" type="submit">Add Donor</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Name</th><th>Blood Group</th><th>DOB</th><th>Phone</th><th>Email</th></tr></thead>
+  <tbody>
+    {% for d in donors %}
+    <tr>
+      <td>{{ d.full_name }}</td>
+      <td>{{ d.blood_group }}</td>
+      <td>{{ d.dob }}</td>
+      <td>{{ d.phone }}</td>
+      <td>{{ d.email }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+
+

@@ -1,0 +1,6 @@
+SECRET_KEY=change-me
+DATABASE_URL=sqlite:///bloodbank.db
+FLASK_ENV=development
+
+
+
